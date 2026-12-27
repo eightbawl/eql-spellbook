@@ -13,6 +13,7 @@ On that page, click the file that ends in **.exe**. There's nothing to install. 
 - Builds Battle, Buff, Perm and Pet sets for your classes and level
 - Saves them to your loadouts, with macros and hotbar buttons
 - Moves up to better spells as you level
+- Lets you change any button on your hotbars, one loadout at a time
 - Makes a backup before every save, and you can undo the last one
 - Shares sets with friends through a message you can paste in Discord
 - Tells you when there's a new version
@@ -29,9 +30,11 @@ Ready-made solo and group songs for Symphonic Aura, or make your own.
 
 ![Picking the kind of song for gems 9 to 14](song-types.png)
 
-## Put your buttons where you want them
+## Change your hotbars
 
-![Hotbar board with buttons for each spell set](hotbars.png)
+Move, trade or delete any button on a loadout: items, abilities, spells and macros. Right-click an ability to give it a name.
+
+![Hotbar editor showing item and spell pictures](hotbars.png)
 
 ## Getting started
 
