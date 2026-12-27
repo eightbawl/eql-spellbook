@@ -1,5 +1,7 @@
 # EQL Spellbook
 
+![Downloads](https://img.shields.io/github/downloads/eightbawl/eql-spellbook/total)
+
 Builds spell sets, macros and hotbar buttons for EverQuest Legends, using the spells in your own spellbook.
 
 ## [Download the newest version](https://github.com/eightbawl/eql-spellbook/releases/latest)
