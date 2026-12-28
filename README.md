@@ -1,55 +1,73 @@
-# EQL Spellbook 0.86
+# EQL Spellbook
 
-The biggest update yet. There's now a damage meter that sits on top of your game, and one click on SYNC keeps everything up to date.
+![Downloads](https://img.shields.io/github/downloads/eightbawl/eql-spellbook/total)
 
-![EQL Spellbook main window](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/main.png)
+Builds spell sets, macros and hotbar buttons for EverQuest Legends, using the spells in your own spellbook. It also has a damage meter that sits on top of your game.
 
-## New: Damage Meter
+## [Download the newest version](https://github.com/eightbawl/eql-spellbook/releases/latest)
 
-![Damage meter during a group fight](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/meter.png)
+On that page, click the file that ends in **.exe**. There's nothing to install. Put it on your Desktop and open it.
 
-- Stays on top of your game and shows damage per second while you fight
-- Shows you and your pets, and your group if you tick Show Group Members. Nobody else is ever listed
-- Click a row to see which spells, weapons and pets did the damage
-- Make it see-through, or lock it so clicks go to the game
-- Not sure whose pet it is? Type `/pet who leader` and the meter knows
+![Battle, Buff, Perm and Pet spell sets for one loadout](main.png)
 
-Look back at past fights, and copy one for Discord:
+## What it does
 
-![Past fights](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/past-fights.png)
+- Builds Battle, Buff, Perm and Pet sets for your classes and level
+- Saves them to your loadouts, with macros and hotbar buttons
+- Shows your damage per second while you fight
+- Moves up to better spells as you level
+- Learns which of your buffs replace each other
+- Lets you change any button on your hotbars, one loadout at a time
+- Makes a backup before every save, and you can undo the last one
+- Shares sets with friends through a code you can paste in Discord
+- Tells you when there's a new version
 
-## SYNC does more
+## Damage meter
 
-![Set Up SYNC](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/sync.png)
+A small window that stays on top of your game. It shows you and your pets, and your group if you want. Nobody else is ever listed. Click a row to see what did the damage.
 
-- One click reads your spells, loadout, classes, level, group and exaltations
-- The program puts the button on every loadout for you
-- The meter tells you in red when it's time to click it again
-- Open your Dragon Hoard before you click it to include what's in there. You only need to do that once
+![Damage meter during a group fight](meter.png)
+
+You can look back at past fights and copy one for Discord.
+
+![Past fights, with what did the damage and who it hit](past-fights.png)
+
+## One click keeps it up to date
+
+SYNC is a button the program puts on your hotbar. One click in the game tells the program which loadout you're on, your classes and level, your spells, your group and your exaltations.
+
+![Set Up SYNC page](sync.png)
+
+## You choose what goes in each gem
+
+![Picking the kind of spell for each gem](spell-types.png)
 
 ## It knows what you already have
 
-![Exaltations Owned](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/exaltations.png)
+Tell it which exaltations you own, or let SYNC find them, and you won't be given a spell you don't need.
 
-- Pick from 17 effects, or let SYNC tick them for you, and you won't be given a spell you don't need
-- The program also learns which of your buffs replace each other by reading your game log
+![List of exaltations to pick from](exaltations.png)
 
-## A cleaner look
+## Bard song sets
 
-- Buttons that go together sit together, and they light up when there's something new
-- Pick your own color for the program
-- Color your macros with the game's 20 colors, the same on every loadout
-- Suggest new spells for just one set
-- Share a set or a whole loadout with one click
-- Windows open where you left them
+Ready-made solo and group songs for Symphonic Aura, or make your own.
 
-## First time you open it
+![Ready-made solo and group song sets](songs.png)
 
-- You'll go through My Rules once, one page at a time. Your old answers are filled in, so just change what you want
-- The first page updates your SYNC button. Close the game before you click it
+![Picking the kind of song for gems 9 to 14](song-types.png)
 
-## How to get it
+## Change your hotbars
 
-**Already have it?** Click **Check for Updates** in the program.
+Move, trade or delete any button on a loadout: items, abilities, spells and macros. Right-click an ability to give it a name, or a macro to change its color.
 
-**New here?** Download the file below that ends in **.exe**, put it on your Desktop and open it. There's nothing to install. Windows may say it doesn't recognize the program, because it isn't signed. Click **More info**, then **Run anyway**.
+![Hotbar editor showing item and spell pictures](hotbars.png)
+
+## Getting started
+
+1. In the game, type `/outputfile spellbook` in your chat window. This saves a list of your spells.
+2. Type `/log on` once. The damage meter and SYNC need it, and it shows the program your spell ranks.
+3. Open EQL Spellbook and follow the steps.
+
+Windows may say it doesn't recognize the program, because it isn't signed. Click **More info**, then **Run anyway**.
+
+This is a fan-made tool. It isn't made or endorsed by the makers of EverQuest Legends.
