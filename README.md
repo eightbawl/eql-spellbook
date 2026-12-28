@@ -1,49 +1,55 @@
-# EQL Spellbook
+# EQL Spellbook 0.86
 
-![Downloads](https://img.shields.io/github/downloads/eightbawl/eql-spellbook/total)
+The biggest update yet. There's now a damage meter that sits on top of your game, and one click on SYNC keeps everything up to date.
 
-Builds spell sets, macros and hotbar buttons for EverQuest Legends, using the spells in your own spellbook.
+![EQL Spellbook main window](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/main.png)
 
-## [Download the newest version](https://github.com/eightbawl/eql-spellbook/releases/latest)
+## New: Damage Meter
 
-On that page, click the file that ends in **.exe**. There's nothing to install. Put it on your Desktop and open it.
+![Damage meter during a group fight](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/meter.png)
 
-![Battle, Buff, Perm and Pet spell sets for one loadout](main.png)
+- Stays on top of your game and shows damage per second while you fight
+- Shows you and your pets, and your group if you tick Show Group Members. Nobody else is ever listed
+- Click a row to see which spells, weapons and pets did the damage
+- Make it see-through, or lock it so clicks go to the game
+- Not sure whose pet it is? Type `/pet who leader` and the meter knows
 
-## What it does
+Look back at past fights, and copy one for Discord:
 
-- Builds Battle, Buff, Perm and Pet sets for your classes and level
-- Saves them to your loadouts, with macros and hotbar buttons
-- Moves up to better spells as you level
-- Lets you change any button on your hotbars, one loadout at a time
-- Makes a backup before every save, and you can undo the last one
-- Shares sets with friends through a message you can paste in Discord
-- Tells you when there's a new version
+![Past fights](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/past-fights.png)
 
-## You choose what goes in each gem
+## SYNC does more
 
-![Picking the kind of spell for each gem](spell-types.png)
+![Set Up SYNC](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/sync.png)
 
-## Bard song sets
+- One click reads your spells, loadout, classes, level, group and exaltations
+- The program puts the button on every loadout for you
+- The meter tells you in red when it's time to click it again
+- Open your Dragon Hoard before you click it to include what's in there. You only need to do that once
 
-Ready-made solo and group songs for Symphonic Aura, or make your own.
+## It knows what you already have
 
-![Ready-made solo and group song sets](songs.png)
+![Exaltations Owned](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/exaltations.png)
 
-![Picking the kind of song for gems 9 to 14](song-types.png)
+- Pick from 17 effects, or let SYNC tick them for you, and you won't be given a spell you don't need
+- The program also learns which of your buffs replace each other by reading your game log
 
-## Change your hotbars
+## A cleaner look
 
-Move, trade or delete any button on a loadout: items, abilities, spells and macros. Right-click an ability to give it a name.
+- Buttons that go together sit together, and they light up when there's something new
+- Pick your own color for the program
+- Color your macros with the game's 20 colors, the same on every loadout
+- Suggest new spells for just one set
+- Share a set or a whole loadout with one click
+- Windows open where you left them
 
-![Hotbar editor showing item and spell pictures](hotbars.png)
+## First time you open it
 
-## Getting started
+- You'll go through My Rules once, one page at a time. Your old answers are filled in, so just change what you want
+- The first page updates your SYNC button. Close the game before you click it
 
-1. In the game, type `/outputfile spellbook` in your chat window. This saves a list of your spells.
-2. Type `/log on` once, so the program can see your spell ranks.
-3. Open EQL Spellbook and follow the steps.
+## How to get it
 
-Windows may say it doesn't recognize the program, because it isn't signed. Click **More info**, then **Run anyway**.
+**Already have it?** Click **Check for Updates** in the program.
 
-This is a fan-made tool. It isn't made or endorsed by the makers of EverQuest Legends.
+**New here?** Download the file below that ends in **.exe**, put it on your Desktop and open it. There's nothing to install. Windows may say it doesn't recognize the program, because it isn't signed. Click **More info**, then **Run anyway**.
