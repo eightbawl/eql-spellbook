@@ -8,7 +8,7 @@ Builds spell sets, macros and hotbar buttons for EverQuest Legends, using the sp
 
 On that page, click the file that ends in **.exe**. There's nothing to install. Put it on your Desktop and open it.
 
-![Battle, Buff, Perm and Pet spell sets for one loadout](main.png)
+![Battle, Buff, Perm and Pet spell sets for one loadout](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/main.png?v=86)
 
 ## What it does
 
@@ -26,41 +26,41 @@ On that page, click the file that ends in **.exe**. There's nothing to install. 
 
 A small window that stays on top of your game. It shows you and your pets, and your group if you want. Nobody else is ever listed. Click a row to see what did the damage.
 
-![Damage meter during a group fight](meter.png)
+![Damage meter during a group fight](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/meter.png?v=86)
 
 You can look back at past fights and copy one for Discord.
 
-![Past fights, with what did the damage and who it hit](past-fights.png)
+![Past fights, with what did the damage and who it hit](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/past-fights.png?v=86)
 
 ## One click keeps it up to date
 
 SYNC is a button the program puts on your hotbar. One click in the game tells the program which loadout you're on, your classes and level, your spells, your group and your exaltations.
 
-![Set Up SYNC page](sync.png)
+![Set Up SYNC page](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/sync.png?v=86)
 
 ## You choose what goes in each gem
 
-![Picking the kind of spell for each gem](spell-types.png)
+![Picking the kind of spell for each gem](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/spell-types.png?v=86)
 
 ## It knows what you already have
 
 Tell it which exaltations you own, or let SYNC find them, and you won't be given a spell you don't need.
 
-![List of exaltations to pick from](exaltations.png)
+![List of exaltations to pick from](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/exaltations.png?v=86)
 
 ## Bard song sets
 
 Ready-made solo and group songs for Symphonic Aura, or make your own.
 
-![Ready-made solo and group song sets](songs.png)
+![Ready-made solo and group song sets](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/songs.png?v=86)
 
-![Picking the kind of song for gems 9 to 14](song-types.png)
+![Picking the kind of song for gems 9 to 14](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/song-types.png?v=86)
 
 ## Change your hotbars
 
 Move, trade or delete any button on a loadout: items, abilities, spells and macros. Right-click an ability to give it a name, or a macro to change its color.
 
-![Hotbar editor showing item and spell pictures](hotbars.png)
+![Hotbar editor showing item and spell pictures](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/hotbars.png?v=86)
 
 ## Getting started
 
