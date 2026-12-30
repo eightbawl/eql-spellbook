@@ -1,4 +1,4 @@
-EQL Spellbook 0.97 source code
+EQL Spellbook 0.98 source code
 
 Written in C# with Windows Forms, for the .NET Framework 4 that comes with Windows.
 Designed and tested by eightbawl. The code was written with Claude, an AI.
@@ -16,7 +16,11 @@ Where things are:
 - App.cs        the main window, settings and startup
 - Core.cs       reads spells and picks the best ones
 - Buttons.cs    macros and hotbar buttons
-- Meter.cs      the Damage Meter
+- Meter.cs      the Damage Meter (what it counts)
+- MeterWin.cs   the Damage Meter (its window)
+- Loot.cs       counts motes and fragments
+- Live.cs       the live bar on the meter
+- Swap.cs       swaps the meter and the main page
 - Bags.cs       bag placement
 - Online.cs     checks for updates
 - Feedback.cs   the Send Feedback window
