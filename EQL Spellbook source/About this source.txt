@@ -1,4 +1,4 @@
-EQL Spellbook 0.96 source code
+EQL Spellbook 0.97 source code
 
 Written in C# with Windows Forms, for the .NET Framework 4 that comes with Windows.
 Designed and tested by eightbawl. The code was written with Claude, an AI.
@@ -10,6 +10,7 @@ What the program does:
 - Writes to your character's settings files only when you save or say yes to a change, and makes a backup first
 - Never reads the game's memory, changes the game itself, or sends key presses
 - Goes online to check GitHub for a new version, and to download it if you say yes
+- Sends feedback only when you fill out the feedback window and click Send
 
 Where things are:
 - App.cs        the main window, settings and startup
@@ -18,6 +19,7 @@ Where things are:
 - Meter.cs      the Damage Meter
 - Bags.cs       bag placement
 - Online.cs     checks for updates
+- Feedback.cs   the Send Feedback window
 - Log.cs        the What's New list
 
 This is a fan-made program. It isn't made or endorsed by the makers of EverQuest Legends.

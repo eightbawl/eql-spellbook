@@ -1,6 +1,6 @@
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Drawing; using System.IO; using System.Linq; using System.Net; using System.Security.Cryptography; using System.Text; using System.Text.RegularExpressions; using System.Threading; using System.Web.Script.Serialization; using System.Windows.Forms;
 namespace EqlSets {
-/// Looks for a newer version on the program's GitHub page. It only asks what the newest one is, and sends nothing about the player.
+/// Looks for a newer version on the program's GitHub page. It only asks what the newest one is, and sends nothing about the player. (Feedback.cs sends what the player types there, when they click Send.)
 static class Online {
 #if TEST
   const string Latest = "http://127.0.0.1:8765/latest", Files = "http://127.0.0.1:8765/dl/";
