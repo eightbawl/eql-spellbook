@@ -6,6 +6,8 @@ Builds spell sets, macros and hotbar buttons for EverQuest Legends, using the sp
 
 ## [Download the newest version](https://github.com/eightbawl/eql-spellbook/releases/latest)
 
+**New here?** [Read the first-time setup guide](EQL%20Spellbook%20first-time%20setup.pdf)
+
 On that page, click the file that ends in **.exe**. There's nothing to install. Put it on your Desktop and open it.
 
 ![Battle, Buff, Perm and Pet spell sets for one loadout](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/main.png?v=86)
