@@ -6,9 +6,9 @@ Builds spell sets, macros and hotbar buttons for EverQuest Legends, using the sp
 
 ## [Download the newest version](https://github.com/eightbawl/eql-spellbook/releases/latest)
 
-**New here?** [Read the first-time setup guide](EQL%20Spellbook%20first-time%20setup.pdf)
-
 On that page, click the file that ends in **.exe**. There's nothing to install. Put it on your Desktop and open it.
+
+**New here?** [Read the first-time setup guide](EQL%20Spellbook%20first-time%20setup.pdf)
 
 ![Battle, Buff, Perm and Pet spell sets for one loadout](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/main.png?v=86)
 
@@ -73,5 +73,22 @@ Move, trade or delete any button on a loadout: items, abilities, spells and macr
 3. Open EQL Spellbook and follow the steps.
 
 Windows may say it doesn't recognize the program, because it isn't signed. Click **More info**, then **Run anyway**.
+
+## Source code
+
+EQL Spellbook is written in C# with Windows Forms, for the .NET Framework 4 that comes with Windows. I designed and tested it, and the code was written with Claude, an AI.
+
+The code is in the [EQL Spellbook source](EQL%20Spellbook%20source) folder, so you can see exactly what the program does:
+
+- It reads your log, your /outputfile exports, your character's settings files, and the spell data and icons in your game folder
+- It only writes to your character's settings files, when you save or say yes to a change, and it makes a backup first
+- It never reads the game's memory, changes the game itself, or sends key presses
+- It goes online to check GitHub for a new version
+
+Free for personal, noncommercial use. You can change it and share it, but you can't sell it. See [LICENSE.md](LICENSE.md).
+
+Streamers and video makers: use it on stream and in your videos all you want, even if you earn money from them.
+
+Found a bug or have an idea? Open an issue.
 
 This is a fan-made tool. It isn't made or endorsed by the makers of EverQuest Legends.

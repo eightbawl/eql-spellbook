@@ -1,0 +1,34 @@
+using System; using System.Collections.Generic; using System.IO; using System.IO.Compression; using System.Linq; using System.Text; using System.Text.RegularExpressions;
+namespace EqlSets {
+/// One spell set inside a shared loadout. Key is BATTLE, BUFF, PERM or PET, or "" for one the player made.
+public class SharedSet { public string Key = "", Name = ""; public bool Auto = true, Song; public int[] Id = new int[14]; public string[] Why = new string[14]; }
+/// A set worked out for the person receiving it, and what had to change.
+public class SharedFit { public SetList L; public int Same, Swapped, Blank; public List<string> Notes = new List<string>(); }
+/// A loadout's spell sets as a short code that can be pasted in a chat. It only holds classes, level, set names and spell numbers.
+public class Shared {
+  public const string Tag = "EQLSETS1:"; public string[] Cls = new string[0]; public int Level; public List<SharedSet> Sets = new List<SharedSet>();
+  static readonly string[] Main = {"BATTLE","BUFF","PERM","PET"};
+  static uint Sum(byte[] b) { uint a = 1, c = 0; foreach (var x in b) { a = (a + x) % 65521; c = (c + a) % 65521; } return c << 16 | a; }
+  public string Code() { var s = new StringBuilder(string.Join(",", Cls) + "\t" + Level); foreach (var p in Sets) { s.Append("\n" + p.Key + "\t" + p.Name + "\t" + (p.Song ? "S" : p.Auto ? "1" : "0")); for (int i = 0; i < 14; i++) s.Append("\t" + (p.Id[i] > 0 ? p.Id[i] + ":" + p.Why[i] : "")); }
+    var raw = Encoding.UTF8.GetBytes(s.ToString()); var o = new MemoryStream(); o.Write(BitConverter.GetBytes(Sum(raw)), 0, 4); using (var z = new DeflateStream(o, CompressionMode.Compress, true)) z.Write(raw, 0, raw.Length); return Tag + Convert.ToBase64String(o.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_') + "."; }
+  public static bool Has(string text) { return text != null && text.IndexOf(Tag, StringComparison.Ordinal) >= 0; }
+  /// Finds the code anywhere in some pasted text. Says what's wrong in plain words when it can't be read.
+  public static Shared Read(string text) {
+    if (!Has(text)) throw new Exception("There's no loadout code in that. It starts with " + Tag); var m = Regex.Match(text.Substring(text.IndexOf(Tag, StringComparison.Ordinal) + Tag.Length), @"^([A-Za-z0-9_\-\s]*)\."); string bad = "Part of the code is missing or changed. Copy the whole message again."; if (!m.Success) throw new Exception(bad);
+    var c = Regex.Replace(m.Groups[1].Value, @"\s", "").Replace('-', '+').Replace('_', '/'); byte[] raw; try { var b = Convert.FromBase64String(c + new string('=', (4 - c.Length % 4) % 4)); var o = new MemoryStream(); using (var z = new DeflateStream(new MemoryStream(b, 4, b.Length - 4), CompressionMode.Decompress)) { var buf = new byte[4096]; int n; while ((n = z.Read(buf, 0, buf.Length)) > 0) { o.Write(buf, 0, n); if (o.Length > 200000) throw new Exception(bad); } } raw = o.ToArray(); if (Sum(raw) != BitConverter.ToUInt32(b, 0)) throw new Exception(bad); } catch { throw new Exception(bad); }
+    var r = new Shared(); var l = Encoding.UTF8.GetString(raw).Split('\n'); var h = l[0].Split('\t'); r.Cls = h[0].Split(',').Where(x => Array.IndexOf(Data.Code, x) >= 0).Distinct().Take(3).ToArray(); int.TryParse(h.Length > 1 ? h[1] : "", out r.Level);
+    foreach (var x in l.Skip(1).Take(40)) { var q = x.Split('\t'); if (q.Length != 17 || q[0] != "" && !Main.Contains(q[0]) || r.Sets.Any(y => y.Key != "" && y.Key == q[0])) continue; var p = new SharedSet { Key = q[0], Name = q[0] == "" && Rules.Problem(q[1]) == null ? q[1] : q[0] == "" ? "SHARED" : "", Auto = q[2] == "1", Song = q[2] == "S" && q[0] == "" }; for (int i = 0; i < 14; i++) { int at = q[i + 3].IndexOf(':'); if (at > 0) { int.TryParse(q[i + 3].Substring(0, at), out p.Id[i]); p.Why[i] = q[i + 3].Substring(at + 1); } } if (p.Id.Any(v => v > 0)) r.Sets.Add(p); }
+    if (r.Cls.Length == 0 || r.Sets.Count == 0) throw new Exception("That code doesn't have any spell sets in it."); return r; }
+  /// The message to post: a line people can read, how to use it, then the code.
+  public string Message(Func<string,string> names) { var on = Sets.Select(p => p.Key == "" ? p.Name : names(p.Key)).ToArray(); string who = string.Join(" / ", Cls.Select(c => Data.ClassName[Array.IndexOf(Data.Code, c)]).ToArray()) + ", level " + Level; return (on.Length == 1 ? "**EQL Spellbook spell set:** " + on[0] + " for " + who : "**EQL Spellbook loadout:** " + who + " (" + string.Join(", ", on) + ")") + "\nCopy this whole message. In EQL Spellbook, click Use a Friend's Set at the bottom. (On versions before 0.78, it's under the Share button.)\n```\n" + Code() + "\n```"; }
+
+  // ---- fitting it to someone else's spells ----
+  static string Miss(Builder b, Spell s) { if (!b.Book.ContainsKey(s.Name)) return "not in your spellbook"; if (s.LevelFor(b.Cls) >= 255) return "your classes can't cast it"; if (!b.Can(s)) return b.NeedLevel(s) > b.R.MaxLevel ? "yours needs to be rank " + 2 * (s.LevelFor(b.Cls) - b.R.MaxLevel) : "you need level " + b.NeedLevel(s); return "on your never list"; }
+  /// Keeps every spell this player can cast in the same gem. For the rest, it looks for their own version, or leaves the gem empty.
+  public static SharedFit Fit(SharedSet p, Builder b, Dictionary<int,Spell> ids, bool swap) { var f = new SharedFit { L = new SetList { Name = p.Key } }; var g = f.L.G; var jobs = b.Jobs(); var used = new HashSet<string>(); var miss = new List<int>(); var want = new Spell[14]; Func<Spell,string> why = s => { string w; return jobs.TryGetValue(s.Name, out w) ? w : ""; };
+    for (int i = 0; i < 14; i++) { Spell s, own; if (p.Id[i] <= 0) continue; if (!ids.TryGetValue(p.Id[i], out s)) { f.Blank++; f.Notes.Add("Gem " + (i + 1) + ": empty. The spell isn't in your game's spell file."); continue; } want[i] = s; if (b.Book.TryGetValue(s.Name, out own) && b.Usable.Contains(own)) { if (!used.Add(own.Name)) continue; g[i] = new Pick { S = own, Why = p.Why[i] == "Symphonic Aura" ? p.Why[i] : why(own) }; f.Same++; } else miss.Add(i); }
+    foreach (int i in miss) { var s = want[i]; Func<Spell,bool> ok = c => !used.Contains(c.Name) && (!p.Song || Builder.AuraOk(c)) && (p.Key == "PERM" || !g.Any(x => x != null && b.Clash(x.S, c))); Spell n = null; if (swap) { n = b.Usable.Where(c => (Builder.SameLine(s, c) || Builder.SameLine(c, s)) && ok(c)).OrderByDescending(c => c.LevelFor(b.Cls)).FirstOrDefault(); if (n == null) { var role = b.RoleOf(p.Why[i]); if (role != null) n = b.Role(role).FirstOrDefault(ok); } }
+      if (n == null) { f.Blank++; f.Notes.Add("Gem " + (i + 1) + ": empty. " + s.Name + ": " + Miss(b, s) + "."); } else { used.Add(n.Name); g[i] = new Pick { S = n, Why = p.Why[i] == "Symphonic Aura" ? p.Why[i] : why(n) }; f.Swapped++; f.Notes.Add("Gem " + (i + 1) + ": " + n.Name + " instead of " + s.Name + " (" + Miss(b, s) + ")."); } }
+    return f; }
+}
+}

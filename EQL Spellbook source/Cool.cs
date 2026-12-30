@@ -1,0 +1,26 @@
+using System; using System.Collections.Generic; using System.Drawing; using System.IO; using System.Linq; using System.Windows.Forms;
+namespace EqlSets {
+/// Warns when the gem for one-spell sets also holds a long cooldown spell. It never stops the player from using it.
+partial class SetupDialog {
+  /// Filled in before the window opens: spells with a cooldown of a minute or more, the ones the program places by itself, and where saved sets have them.
+  public static HashSet<string> Slow = new HashSet<string>(StringComparer.OrdinalIgnoreCase); public static List<string> AutoSlow = new List<string>(); public static Dictionary<int,List<string>> SlowAt = new Dictionary<int,List<string>>();
+  Label coolLbl; string cooled = "";
+  void CoolNote(FlowLayoutPanel p) { coolLbl = Th.Lbl("", Th.HueInk, 9.5f); coolLbl.MaximumSize = new Size(Th.Z(560), 0); coolLbl.Margin = new Padding(Th.Z(6), Th.Z(2), Th.Z(4), 0); p.Controls.Add(coolLbl); single.SelectedIndexChanged += (s, e) => CoolShow(); foreach (var b in kindBox.Values) foreach (var c in b.Where(z => z != null)) c.SelectedIndexChanged += (s, e) => CoolShow(); }
+  /// The long cooldown spells that go in this gem.
+  List<string> CoolIn(int gem) { var l = new List<string>(); var kept = new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase); foreach (var x in always.All) { int c = x.IndexOf(": "), q = x.IndexOf(" gem "); var set = x.Substring(0, q); if (set != "Battle" && set != "Buff") continue; var n = x.Substring(c + 2); if (Slow.Contains(n)) { int g = int.Parse(x.Substring(q + 5, c - q - 5)); kept[n] = g; if (g == gem) l.Add(n); } }
+    List<string> at; if (SlowAt.TryGetValue(gem, out at)) l.AddRange(at); var k = PickedKinds(); var bt = k["BATTLE"]; string v; int own = bt.Where(x => x.Value == "longcd").Select(x => x.Key).OrderBy(x => x).FirstOrDefault(); bool here = own == gem || own == 0 && gem == 14 && !bt.TryGetValue(14, out v); if (here) l.AddRange(AutoSlow.Where(n => !kept.ContainsKey(n))); return l.Distinct(StringComparer.OrdinalIgnoreCase).ToList(); }
+  static string Names(List<string> l) { return l.Count == 1 ? l[0] : l.Count == 2 ? l[0] + " and " + l[1] : l[0] + ", " + l[1] + " and " + (l.Count - 2) + " more"; }
+  string CoolKey() { int g = GemOf(single); var l = CoolIn(g); return l.Count == 0 ? "" : g + "|" + string.Join("|", l.OrderBy(x => x).ToArray()); }
+  void CoolShow() { if (coolLbl == null || always == null || kindBox == null) return; int g = GemOf(single); var l = CoolIn(g); coolLbl.Text = l.Count == 0 ? "" : "Heads up: gem " + g + " is also where " + Names(l) + (l.Count == 1 ? " goes, and it has a long cooldown." : " go, and they have long cooldowns."); }
+  /// Asks once for each clash. True means carry on.
+  bool CoolOk() { var key = CoolKey(); if (key == "" || key == cooled) return true; int g = GemOf(single); var l = CoolIn(g); if (MessageBox.Show(this, Ask1(g, Names(l), l.Count == 1), "Long cooldown", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return false; cooled = key; return true; }
+  public static string Ask1(int gem, string names, bool one) { return "Gem " + gem + " is also where " + names + (one ? " goes, and it has a long cooldown." : " go, and they have long cooldowns.") + "\n\nLoading a one-spell set like GATE or SOW puts that spell in gem " + gem + " and takes " + (one ? "the long cooldown spell" : "the long cooldown spells") + " out. When you put " + (one ? "it" : "them") + " back, you may have to wait out the cooldown again.\n\nUse gem " + gem + " anyway?"; }
+}
+partial class Main {
+  /// Tells the setup window which long cooldown spells there are, and which gems the saved Battle and Buff sets have them in.
+  void Cooldowns() { SetupDialog.Slow.Clear(); SetupDialog.SlowAt.Clear(); SetupDialog.AutoSlow = new List<string>(); if (mine == null) return; foreach (var s in mine.Values.Where(s => !s.Disc && s.Recast >= 60000)) SetupDialog.Slow.Add(s.Name); SetupDialog.AutoSlow = mine.Values.Where(s => !s.Disc && Builder.LongCd(s) && !rules.Never.Contains(s.Name, StringComparer.OrdinalIgnoreCase)).OrderByDescending(s => s.MinAny).Select(s => s.Name).ToList();
+    foreach (var kv in LoFiles()) try { foreach (var l in SavedFour(kv.Value, kv.Key).Take(2)) for (int i = 0; i < 14; i++) if (l.G[i] != null && SetupDialog.Slow.Contains(l.G[i].S.Name)) { List<string> at; if (!SetupDialog.SlowAt.TryGetValue(i + 1, out at)) SetupDialog.SlowAt[i + 1] = at = new List<string>(); if (!at.Contains(l.G[i].S.Name)) at.Add(l.G[i].S.Name); } } catch { } }
+  /// The same warning when a long cooldown spell gets starred in the gem for one-spell sets.
+  bool CoolStar(Spell s, string set, int gem) { if (s.Recast < 60000 || gem != rules.SingleGem || set != "BATTLE" && set != "BUFF") return true; if (MessageBox.Show(this, "Gem " + gem + " is your gem for one-spell sets like GATE and SOW.\n\nLoading one of those takes " + s.Name + " out. When you put it back, you may have to wait out its cooldown again.\n\nKeep " + s.Name + " in gem " + gem + " anyway?", "Long cooldown", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes) return true; Say("Nothing was changed.", Th.Ink); return false; }
+}
+}

@@ -1,0 +1,32 @@
+using System; using System.Collections.Generic; using System.Drawing; using System.Linq; using System.Windows.Forms;
+namespace EqlSets {
+partial class Main {
+  bool dragging, front; // front: which tab is on top while a spell is being dragged
+  /// Finds the gem under the mouse in any list that's showing. Dragging over a tab button brings that tab forward.
+  public GemCell Aim(GemCell from) {
+    if (four == null || host == null) return null; if (from != null && from.ClientRectangle.Contains(from.PointToClient(Cursor.Position)) && !dragging) return null; if (!dragging) { dragging = true; front = host.Visible; } var m = Cursor.Position; Func<Control,bool> on = c => c.Visible && c.ClientRectangle.Contains(c.PointToClient(m));
+    // Both tabs stay visible during the drag, one on top. Hiding the list the drag came from would end it.
+    if (!front && on(tabC)) { front = true; host.Visible = true; ShowCustoms(); host.BringToFront(); Paint2(true); } else if (front && on(tabA)) { front = false; four.Visible = true; four.BringToFront(); Paint2(false); }
+    if (front && on(host)) { int x = host.PointToClient(m).X, at = -host.AutoScrollPosition.X, go = x < Th.Z(24) ? -Th.Z(40) : x > host.ClientSize.Width - Th.Z(24) ? Th.Z(40) : 0; if (go != 0 && host.HorizontalScroll.Visible) host.AutoScrollPosition = new Point(Math.Max(0, at + go), 0); }
+    foreach (var p in front ? cp.Values.ToArray() : Four) if (on(p)) { if (from != null && from.Parent == p && on(from)) return null; foreach (var c in p.C) if (on(c)) return c;
+      GemCell best = null; int near = Th.Z(14); foreach (var c in p.C) { if (c == from || !c.Visible) continue; var r = c.RectangleToScreen(c.ClientRectangle); int d = Math.Max(Math.Max(r.Left - m.X, m.X - r.Right), Math.Max(r.Top - m.Y, m.Y - r.Bottom)); if (d < near) { near = d; best = c; } } return best; } // in the thin gap between gems, take the closest one
+    return null; }
+  public void Drop() { if (!dragging) return; dragging = false; Tab(front); }
+  void Paint2(bool c) { tabA.BackColor = c ? Th.Card : Th.Hot; tabC.BackColor = c ? Th.Hot : Th.Card; tabA.ForeColor = c ? Th.Dim : Th.Ink; tabC.ForeColor = c ? Th.Ink : Th.Dim; }
+  Custom Of(SetPanel p) { var k = cp.Where(x => x.Value == p).Select(x => x.Key).FirstOrDefault(); return k == null ? null : customs.FirstOrDefault(c => c.Key == k); }
+  /// Drag to another list: the two spells trade places. If that gem is empty, the spell just moves. With Shift held it's copied instead.
+  void Across(SetPanel a, int i, SetPanel b, int j) {
+    if (a.L == null || a.L.G[i] == null) return; var s = a.L.G[i].S; Custom ca = Of(a), cb = Of(b); bool move = (ModifierKeys & Keys.Shift) == 0; string to = cb != null ? cb.Name : b.L != null ? rules.NameOf(b.L.Name) : "", was = "", extra = ""; int old = -1; Spell back = null; string traded = ""; bool star = ca == null && SetPanel.IsStar(rules, a.L, i);
+    if (cb == null) { if (B == null || b.L == null) { Say("Click Suggest All Spells first, then drag spells into those lists.", Th.HueInk); return; } if (!B.Can(s)) { Say("This build can't cast " + s.Name + " at level " + B.Level + ", so it wasn't added to " + to + ".", Th.Bad); return; } }
+    if (cb != null && cb.Song && !Builder.AuraOk(s)) { Say("The aura can't play " + s.Name + ", so it wasn't added to " + to + ". It only plays songs with no mana cost, no cooldown and no target.", Th.HueInk); return; }
+    if (ca != null) Own(ca); if (cb != null) Own(cb);
+    if (cb != null) { int k = Array.FindIndex(b.L.G, x => x != null && x.S.Name == s.Name); if (k == j) was = s.Name; else { if (k >= 0) old = k; else if (b.L.G[j] != null) { back = b.L.G[j].S; was = back.Name; } Put(cb, j, s); } }
+    else { int k = Array.FindIndex(b.L.G, x => x != null && x.S.Name == s.Name); if (k >= 0 && k != j) { Move2(b, k, j); old = k; } else if (k < 0) { bool blank = !b.L.G.Any(x => x != null); if (b.L.G[j] != null) { back = b.L.G[j].S; was = back.Name; } string why; if (!B.Jobs().TryGetValue(s.Name, out why)) why = ""; b.L.G[j] = new Pick { S = s, Why = why }; b.Show(b.L, B); if (blank) b.On.Checked = true; } else was = s.Name;
+      extra = SetPanel.IsStar(rules, b.L, j) ? "" : " To keep it there every time you build, click its star.";
+      var o = b == pB ? pU : b == pU ? pB : null; if (o != null && o.L != null && s.Recast >= 60000) { int g = Array.FindIndex(o.L.G, x => x != null && x.S.Name == s.Name); if (old >= 0 && g == j && SetPanel.IsStar(rules, b.L, j)) extra = " It's in the same gem in " + rules.NameOf(o.L.Name) + " too, because of its long cooldown."; else if (g >= 0 && g != j && !(o == a && move)) extra = " It has a long cooldown and it's in gem " + (g + 1) + " in " + rules.NameOf(o.L.Name) + ", so the same gem here would be better."; } }
+    if (move) { string home = ca != null ? ca.Name : rules.NameOf(a.L.Name); if (back != null) { if (a.L.G.Any(x => x != null && x.S.Name == back.Name)) { traded = " " + back.Name + " was already in " + home + ", so gem " + (i + 1) + " there is empty."; back = null; } else if (ca != null && ca.Song && !Builder.AuraOk(back)) { traded = " The aura can't play " + back.Name + ", so gem " + (i + 1) + " in " + home + " is empty."; back = null; } else if (ca == null && !B.Can(back)) { traded = " This build can't cast " + back.Name + ", so gem " + (i + 1) + " in " + home + " is empty."; back = null; } else traded = " " + back.Name + " took its place in " + home + ", gem " + (i + 1) + "."; }
+      if (ca != null) { ca.Gems[i] = null; if (back != null) Put(ca, i, back); } else { i = Array.FindIndex(a.L.G, x => x != null && x.S.Name == s.Name); if (i >= 0) { string w2 = ""; if (back != null && !B.Jobs().TryGetValue(back.Name, out w2)) w2 = ""; a.L.G[i] = back == null ? null : new Pick { S = back, Why = w2 }; } if (star) extra = " It's still starred for " + rules.NameOf(a.L.Name) + ", so it'll be back there the next time you build."; a.Show(a.L, B); if (!a.L.G.Any(x => x != null)) a.On.Checked = false; } }
+    if (ca != null || cb != null) { if (ca != null) SongsChanged(ca); if (cb != null) SongsChanged(cb); KeepCustoms(); ShowCustoms(); }
+    Say(old >= 0 ? s.Name + " was in gem " + (old + 1) + " in " + to + ". Now it's in gem " + (j + 1) + "." + (move ? " It's out of " + (ca != null ? ca.Name : rules.NameOf(a.L.Name)) + "." : "") + extra : s.Name + (was == s.Name ? " was already in " : move ? " moved to " : " copied to ") + to + ", gem " + (j + 1) + (was != "" && was != s.Name && !move ? ", in place of " + was : "") + "." + traded + extra, Th.Ok); Refresh2(); }
+}
+}

@@ -1,0 +1,14 @@
+using System; using System.Collections.Generic; using System.Linq;
+namespace EqlSets {
+/// What each summoned pet is: the level it starts at and its classes. The game's files don't say, so this comes from players (eqlwiki.com, December 2026).
+public static class PetInfo {
+  static readonly Dictionary<string,int> Lv = new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase); static readonly string[] Tier = {"Elementalkin","Elementaling","Elemental","Minor Summoning","Lesser Summoning","Summoning","Greater Summoning","Minor Conjuration","Lesser Conjuration","Conjuration","Greater Conjuration","Vocarate","Greater Vocaration"}; static readonly int[] TierLv = {5,9,12,17,20,23,26,29,33,37,41,45,49};
+  static PetInfo() { foreach (var x in ("Pendril's Animation=1|Juli's Animation=5|Mircyl's Animation=9|Kilan's Animation=11|Shalee's Animation=16|Sisna's Animation=19|Sagar's Animation=22|Uleen's Animation=25|Boltran's Animation=28|Aanya's Animation=31|Yegoreff's Animation=34|Kintaz's Animation=39|Zumaik's Animation=41|Cavorting Bones=1|Leering Corpse=5|Bone Walk=9|Convoke Shadow=11|Restless Bones=16|Animate Dead=19|Haunting Corpse=22|Summon Dead=25|Invoke Shadow=29|Malignant Dead=33|Cackling Bones=37|Invoke Death=41|Minion of Shadows=43|Servant of Bones=44|Emissary of Thule=47|Companion Spirit=26|Vigilant Spirit=29|Guardian Spirit=32|Frenzied Spirit=36|Spirit of the Howler=39|Wild Spirit=1|Tame Spirit=5|Spirit of Sharik=9|Spirit of Khaliz=16|Spirit of Keshuval=22|Spirit of Herikol=26|Spirit of Yekan=31|Spirit of Kashek=39|Spirit of Omakin=41|Spirit of Zehkes=43|Spirit of Khurenz=45|Spirit of Khati Sha=47|Manifest Elements=50|Monster Summoning I=29|Monster Summoning II=41").Split('|')) { var p = x.Split('='); Lv[p[0]] = int.Parse(p[1]); } }
+  /// The level the pet starts at, before ranks. 0 when nobody has written it down.
+  public static int Start(Spell s) { int v, i = s.Name.IndexOf(": "); if (Lv.TryGetValue(s.Name, out v)) return v; if (i > 0) { int t = Array.IndexOf(Tier, s.Name.Substring(0, i)); if (t >= 0) return TierLv[t]; } return 0; }
+  /// Its class besides warrior, which they all are.
+  public static string Kind(Spell s) { string n = s.Name; if (n.EndsWith(": Water")) return "rogue"; if (n.EndsWith(": Fire")) return "wizard"; if (n.EndsWith(": Earth")) return "ranger"; if (n.EndsWith(": Air")) return "monk"; if (n == "Minion of Shadows") return "rogue"; if (n == "Manifest Elements") return "monk and rogue"; if (n.StartsWith("Monster Summoning")) return "berserker"; Func<string,bool> has = c => s.Lv[Array.IndexOf(Data.Code, c)] < 255; return has("ENC") ? "paladin" : has("NEC") || has("SHD") ? "shadow knight" : has("BST") || has("SHM") ? "beastlord" : ""; }
+  /// Two pets of the same strength: water, then air, fire and earth.
+  public static double Tie(Spell s) { string k = Kind(s); return k == "monk and rogue" ? .4 : k == "rogue" ? .3 : k == "monk" ? .2 : k == "wizard" ? .1 : 0; }
+}
+}

@@ -1,0 +1,23 @@
+EQL Spellbook 0.96 source code
+
+Written in C# with Windows Forms, for the .NET Framework 4 that comes with Windows.
+Designed and tested by eightbawl. The code was written with Claude, an AI.
+
+To build it: double-click build.bat. It uses the C# compiler that comes with Windows.
+
+What the program does:
+- Reads your log, your /outputfile exports, your character's settings files, and the spell data and icons in your game folder
+- Writes to your character's settings files only when you save or say yes to a change, and makes a backup first
+- Never reads the game's memory, changes the game itself, or sends key presses
+- Goes online to check GitHub for a new version, and to download it if you say yes
+
+Where things are:
+- App.cs        the main window, settings and startup
+- Core.cs       reads spells and picks the best ones
+- Buttons.cs    macros and hotbar buttons
+- Meter.cs      the Damage Meter
+- Bags.cs       bag placement
+- Online.cs     checks for updates
+- Log.cs        the What's New list
+
+This is a fan-made program. It isn't made or endorsed by the makers of EverQuest Legends.
