@@ -10,7 +10,7 @@ On that page, click the file that ends in **.exe**. There's nothing to install. 
 
 **New here?** [Read the first-time setup guide](EQL%20Spellbook%20first-time%20setup.pdf)
 
-![Battle, Buff, Perm and Pet spell sets for one loadout](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/main.png?v=86)
+![Battle, Buff, Perm and Pet spell sets for one loadout](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/main.png?v=97)
 
 ## What it does
 
