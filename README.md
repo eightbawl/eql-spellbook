@@ -84,6 +84,7 @@ The code is in the [EQL Spellbook source](EQL%20Spellbook%20source) folder, so y
 - It only writes to your character's settings files, when you save or say yes to a change, and it makes a backup first
 - It never reads the game's memory, changes the game itself, or sends key presses
 - It goes online to check GitHub for a new version
+- It sends feedback only when you fill out the feedback window and click Send
 
 Free for personal, noncommercial use. You can change it and share it, but you can't sell it. See [LICENSE.md](LICENSE.md).
 
