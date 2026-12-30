@@ -89,6 +89,6 @@ Free for personal, noncommercial use. You can change it and share it, but you ca
 
 Streamers and video makers: use it on stream and in your videos all you want, even if you earn money from them.
 
-Found a bug or have an idea? Open an issue.
+Found a bug, have an idea or need help? [Send me feedback](https://docs.google.com/forms/d/e/1FAIpQLSdw8tbn6dmC6XZiBgOK5vjZH5ibTXFFgDaBEY5qeyEgQ2sP7Q/viewform). You don't need to sign in. If you use GitHub, you can open an issue instead.
 
 This is a fan-made tool. It isn't made or endorsed by the makers of EverQuest Legends.
