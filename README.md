@@ -14,7 +14,7 @@ On that page, click the file that ends in **.exe**. There's nothing to install. 
 
 - Builds Battle, Buff, Perm and Pet sets for your classes and level
 
-- [![Watch the walkthrough](video.png)](https://www.youtube.com/watch?v=AzhdEZ8ozOI)
+- [![Watch the walkthrough](video.png)](https://youtu.be/6TKxM9RAAIA)
 - Saves them to your loadouts, with macros and hotbar buttons
 - Shows your damage per second while you fight
 - Moves up to better spells as you level
