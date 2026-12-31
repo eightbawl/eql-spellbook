@@ -1,4 +1,4 @@
-EQL Spellbook 0.99 source code
+EQL Spellbook 1.0 source code
 
 Written in C# with Windows Forms, for the .NET Framework 4 that comes with Windows.
 Designed and tested by eightbawl. The code was written with Claude, an AI.
@@ -10,6 +10,7 @@ What the program does:
 - Writes to your character's settings files only when you save or say yes to a change, and makes a backup first
 - Never reads the game's memory, changes the game itself, or sends key presses
 - Goes online to check GitHub for a new version, and to download it if you say yes
+- Downloads the natural voice from GitHub only when you click Get. It runs on your computer
 - Sends feedback only when you fill out the feedback window and click Send
 
 Where things are:
@@ -18,6 +19,11 @@ Where things are:
 - Buttons.cs    macros and hotbar buttons
 - Meter.cs      the Damage Meter (what it counts)
 - MeterWin.cs   the Damage Meter (its window)
+- Trig.cs       triggers (works out from the log what landed, was resisted or faded)
+- TrigRun.cs    triggers (the speaker menu, the voice and the settings page)
+- Speech.cs     the natural voice
+- Words.cs      your own words, and how names sound
+- voice         the word list and voices the natural voice uses
 - Loot.cs       counts motes and fragments
 - Motes.cs      Mote History
 - Macros.cs     new macros, and copying one to other loadouts
@@ -28,5 +34,7 @@ Where things are:
 - Online.cs     checks for updates
 - Feedback.cs   the Send Feedback window
 - Log.cs        the What's New list
+
+The natural voice is made by other people. See Voice credits.txt.
 
 This is a fan-made program. It isn't made or endorsed by the makers of EverQuest Legends.

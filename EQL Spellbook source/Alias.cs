@@ -6,7 +6,7 @@ public static class Alias {
   /// The name on its own, from "Eight_rivervale".
   public static string Name(string tag) { return tag.Split('_')[0]; }
   public static string LogOf(string dir, string tag) { return Path.Combine(Path.Combine(dir, "Logs"), "eqlog_" + tag + ".txt"); }
-  /// The character first, then each alias found so far, like "Cuue_rivervale".
+  /// The character first, then each alias found so far, like "Othername_server".
   public static List<string> Tags(string who) { var l = new List<string>{who}; lock (gate) { List<string> a; if (known.TryGetValue(who, out a)) l.AddRange(a); } return l; }
   public static bool Any(string who) { return Tags(who).Count > 1; }
   public static void Load(string who, string saved) { lock (gate) known[who] = saved.Split(';').Where(x => x != "" && !x.Equals(who, StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).ToList(); }
