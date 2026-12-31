@@ -1,5 +1,5 @@
 using System; using System.Collections.Generic; using System.Diagnostics; using System.Drawing; using System.IO; using System.Linq; using System.Reflection; using System.Runtime.InteropServices; using System.Text; using System.Text.RegularExpressions; using System.Threading; using System.Windows.Forms;
-[assembly: AssemblyTitle("EQL Spellbook")] [assembly: AssemblyProduct("EQL Spell Set Builder")] [assembly: AssemblyDescription("Builds spell sets for EverQuest Legends loadouts")] [assembly: AssemblyCompany("eightbawl")] [assembly: AssemblyCopyright("eightbawl, github.com/eightbawl/eql-spellbook")] [assembly: AssemblyVersion("0.98.0.0")] [assembly: AssemblyFileVersion("0.98.0.0")]
+[assembly: AssemblyTitle("EQL Spellbook")] [assembly: AssemblyProduct("EQL Spell Set Builder")] [assembly: AssemblyDescription("Builds spell sets for EverQuest Legends loadouts")] [assembly: AssemblyCompany("eightbawl")] [assembly: AssemblyCopyright("eightbawl, github.com/eightbawl/eql-spellbook")] [assembly: AssemblyVersion("0.99.0.0")] [assembly: AssemblyFileVersion("0.99.0.0")]
 namespace EqlSets {
 class Settings {
   public static string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EQL Spell Set Builder"); static string F { get { return Path.Combine(Dir, "settings.txt"); } }
