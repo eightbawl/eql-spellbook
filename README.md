@@ -19,6 +19,7 @@ On that page, click the file that ends in **.exe**. There's nothing to install. 
 - [![Watch the walkthrough](video.png)](https://youtu.be/6TKxM9RAAIA)
 - Saves them to your loadouts, with macros and hotbar buttons
 - Shows your damage per second while you fight
+- Tells you out loud when a spell lands, is resisted or fades
 - Moves up to better spells as you level
 - Learns which of your buffs replace each other
 - Lets you change any button on your hotbars, one loadout at a time
@@ -35,6 +36,14 @@ A small window that stays on top of your game. It shows you and your pets, and y
 You can look back at past fights and copy one for Discord.
 
 ![Past fights, with what did the damage and who it hit](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/past-fights.png?v=86)
+
+## Triggers
+
+Click the speaker on any spell in your Battle or Buff set and pick what you want to hear: when it lands, when it's resisted, when it's about to fade, or when it's gone. The words show on the damage meter too.
+
+It works with the voices that come with Windows, or you can get a natural voice that sounds like a person. You can change what it says, and fix any name it says wrong.
+
+Triggers only go by the game's log, and nothing is on until you turn it on.
 
 ## One click keeps it up to date
 
@@ -84,11 +93,14 @@ The code is in the [EQL Spellbook source](EQL%20Spellbook%20source) folder, so y
 - It only writes to your character's settings files, when you save or say yes to a change, and it makes a backup first
 - It never reads the game's memory, changes the game itself, or sends key presses
 - It goes online to check GitHub for a new version
+- It downloads the natural voice from GitHub only if you click Get, and the voice runs on your computer
 - It sends feedback only when you fill out the feedback window and click Send
 
 Free for personal, noncommercial use. You can change it and share it, but you can't sell it. See [LICENSE.md](LICENSE.md).
 
 Streamers and video makers: use it on stream and in your videos all you want, even if you earn money from them.
+
+The natural voice is Kokoro, by hexgrad. See [Voice credits](EQL%20Spellbook%20source/Voice%20credits.txt).
 
 Found a bug, have an idea or need help? [Send me feedback](https://docs.google.com/forms/d/e/1FAIpQLSdw8tbn6dmC6XZiBgOK5vjZH5ibTXFFgDaBEY5qeyEgQ2sP7Q/viewform). You don't need to sign in. If you use GitHub, you can open an issue instead.
 

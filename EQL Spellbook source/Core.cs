@@ -137,21 +137,25 @@ public static class Data {
   static readonly System.Text.RegularExpressions.Regex Lv = new System.Text.RegularExpressions.Regex(@"^(?:have (gained)|(LOST)) (a|\d+) levels?! (?:Welcome to|You are now) level (\d+)!\s*$");
   /// "You have gained a level! Welcome to level 19!" gives {18, 19}.
   public static int[] LevelLine(string l, int b) { if (string.CompareOrdinal(l, b, "have gained ", 0, 12) != 0 && string.CompareOrdinal(l, b, "LOST ", 0, 5) != 0) return null; var m = Lv.Match(l.Substring(b)); if (!m.Success) return null; int by = m.Groups[3].Value == "a" ? 1 : int.Parse(m.Groups[3].Value), to = int.Parse(m.Groups[4].Value); return new[]{m.Groups[1].Success ? to - by : to + by, to}; }
-  public static void ScanLog(string file, Dictionary<string,Spell> book, Dictionary<string,int> rank, int maxLevel, ref long pos, Action<int> progress, HashSet<string> learned = null, List<int[]> levels = null) { long seen0 = pos;
+  static readonly Dictionary<string,Twins> twins = new Dictionary<string,Twins>(StringComparer.OrdinalIgnoreCase); // kept between looks, since each look only reads what's new
+  public static void ScanLog(string file, Dictionary<string,Spell> book, Dictionary<string,int> rank, int maxLevel, ref long pos, Action<int> progress, HashSet<string> learned = null, List<int[]> levels = null) { long seen0 = pos; Twins tw; lock (twins) if (pos == 0 || !twins.TryGetValue(file, out tw)) twins[file] = tw = new Twins();
     using (var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 20)) {
       if (pos > fs.Length) pos = 0; pos = Math.Max(0, pos - 2000); fs.Seek(pos, SeekOrigin.Begin); long total = fs.Length, len = Math.Max(1, total - pos), n = 0;
       using (var sr = new StreamReader(fs, L1, false, 1 << 20)) { string l; int last = -1;
         while ((l = sr.ReadLine()) != null) { n += l.Length + 2;
           int pc = (int)(n * 100 / len); if (pc != last && progress != null) { last = pc; progress(Math.Min(100, pc)); }
+          if (l.Length > 47 && l[27] == 'O' && string.CompareOrdinal(l, 27, "Outputfile Complete: ", 0, 21) == 0 && l.IndexOf("_LO", 48 > l.Length ? l.Length : 48, StringComparison.Ordinal) > 0) tw.Moved(l.Substring(48)); else if (l.Length > 46 && l[27] == 'W' && string.CompareOrdinal(l, 27, "Welcome to EverQuest", 0, 20) == 0) tw.Moved("");
           int b = l.IndexOf("] You ", StringComparison.Ordinal); if (b < 0) continue; b += 6; string x = null; bool mem = false, scr = false;
-          if (levels != null && pos + n > seen0) { var u = LevelLine(l, b); if (u != null) { levels.Add(u); continue; } }
+          var u = LevelLine(l, b); if (u != null) { tw.Level(u[1]); if (levels != null && pos + n > seen0) levels.Add(u); continue; }
+          if (string.CompareOrdinal(l, b, "forget ", 0, 7) == 0) { tw.Out(l.Substring(b + 7).TrimEnd().TrimEnd('.')); continue; }
           if (string.CompareOrdinal(l, b, "begin casting ", 0, 14) == 0) x = l.Substring(b + 14);
           else if (string.CompareOrdinal(l, b, "begin singing ", 0, 14) == 0) x = l.Substring(b + 14);
-          else if (string.CompareOrdinal(l, b, "have finished memorizing ", 0, 25) == 0) { x = l.Substring(b + 25); mem = true; }
+          else if (string.CompareOrdinal(l, b, "have finished memorizing ", 0, 25) == 0) { x = l.Substring(b + 25); mem = true; tw.In(x.TrimEnd().TrimEnd('.')); }
           else if (string.CompareOrdinal(l, b, "have successfully merged two items together to create a new item: ", 0, 66) == 0) x = l.Substring(b + 66);
           else if (string.CompareOrdinal(l, b, "have finished scribing ", 0, 23) == 0) { x = l.Substring(b + 23); scr = true; }
           if (x == null) continue; x = x.TrimEnd().TrimEnd('.'); Spell s; int rk = 0;
           if (!book.TryGetValue(x, out s)) { int sp = x.LastIndexOf(' '); if (sp < 0) continue; rk = Array.IndexOf(Rom, x.Substring(sp + 1)); if (rk < 1 || !book.TryGetValue(x.Substring(0, sp), out s)) continue; }
+          else if (!mem && !scr) { int sp = x.LastIndexOf(' '), r1 = sp < 0 ? 0 : Array.IndexOf(Rom, x.Substring(sp + 1)); Spell s1; if (r1 > 0 && book.TryGetValue(x.Substring(0, sp), out s1)) { int w = tw.Pick(s.Name, s.MinAny, s1.Name); if (w == 0) continue; if (w == 2) { s = s1; rk = r1; } } }
           if (scr) { if (learned != null) learned.Add(s.Name); continue; }
           if (mem) rk = Math.Max(0, 2 * (s.MinAny - maxLevel)); // it went into a gem, so it must be upgraded at least this far
           if (mem && rk == 0) continue; // says nothing about its rank
@@ -168,6 +172,8 @@ public class Builder {
   public int Rk(Spell s) { int r; return Rank.TryGetValue(s.Name, out r) ? r : 0; }
   public bool Known(Spell s) { return Rank.ContainsKey(s.Name); }
   public int NeedLevel(Spell s) { return s.LevelFor(Cls) - Math.Min(5, Rk(s) / 2); }
+  /// The level the way the game shows it: 24 (21) when upgrades have brought it down.
+  public string Lvl(Spell s) { int a = s.LevelFor(Cls), n = NeedLevel(s); return n < a ? a + " (" + n + ")" : a.ToString(); }
   public bool Can(Spell s) { return s.LevelFor(Cls) < 255 && NeedLevel(s) <= Level; }
   bool Banned(Spell s) { return R.Never.Any(n => n.EndsWith("*") ? s.Name.StartsWith(n.TrimEnd('*').TrimEnd(), StringComparison.OrdinalIgnoreCase) : Book.ContainsKey(n) ? s.Name.Equals(n, StringComparison.OrdinalIgnoreCase) : s.Name.StartsWith(n, StringComparison.OrdinalIgnoreCase)); }
   /// Every spell in the game by name, for buffs that come from an item and not the spellbook.
@@ -316,7 +322,7 @@ public class Builder {
   public string BladeText(Spell s) { if (BladeUnsure(s)) return "Might not work with Spellblade: its times " + (Near(s.Recast, s.Cast) ? "only fit without your upgrades" : "only fit because of your upgrades") + ", so test it"; if (!Blade(s)) return "Won't work with Spellblade: " + (Petty(s) ? "pet spells don't count" : "it takes " + Secs(RecastAt(s)) + " to reuse, more than 2 sec longer than its " + Secs(CastAt(s)) + " cast"); return "Spellblade: " + (s.Mana <= 0 ? "full +110% proc bonus at any mana" : "needs " + BladeMana(s).ToString("#,0", CultureInfo.InvariantCulture) + " max mana for the full +110% proc bonus"); }
   static string Secs(int ms) { return ms == 0 ? "instant" : ms < 60000 ? (ms / 1000.0).ToString("0.#", CultureInfo.InvariantCulture) + " sec" : ms >= 3600000 ? ms / 3600000 + " hr" + (ms / 60000 % 60 > 0 ? " " + ms / 60000 % 60 + " min" : "") : (ms / 60000.0).ToString("0.#", CultureInfo.InvariantCulture) + " min"; }
   /// A few plain lines about a spell, worked out from the game's own spell file at this level.
-  public string About(Spell s) { var o = new List<string>(); int lv = s.LevelFor(Cls), r = Rk(s); o.Add(s.Name); o.Add((lv < 255 ? "Level " + lv : "Not one of your classes") + (!Known(s) ? ", rank not seen yet" : r > 0 ? ", your rank " + r : ", not upgraded")); if (IsPet(s)) o.Add(PetText(s));
+  public string About(Spell s) { var o = new List<string>(); int lv = s.LevelFor(Cls), r = Rk(s); o.Add(s.Name); o.Add((lv < 255 ? "Level " + Lvl(s) : "Not one of your classes") + (!Known(s) ? ", rank not seen yet" : r > 0 ? ", your rank " + r : ", not upgraded")); if (IsPet(s)) o.Add(PetText(s));
     int t = Ticks(s); var up = new List<string>(); var res = new List<string>(); Func<int,int,string> two = (a, b) => a == b ? a.ToString() : a + " (" + b + ")"; Func<int,int,string> pct = (a, b) => a == b ? a + "%" : a + "% (" + b + "%)";
     foreach (var e in s.E) { int v = Val(e), w = Up(s, e); bool plus = e.Base > 0; string n = two(v, w), d = two(v, Rnd(v * (1 + .06 * r))), h = two(v, Rnd(v * (1 + .03 * r))), g = plus ? "+" : "-"; switch (e.Spa) {
       case 0: if (s.DurF == 0) up.Add(plus ? "Heals " + h : "Does " + d + " damage" + (s.Target == 13 ? " and heals you for it" : "")); else up.Add(plus ? "Heals " + h + " every 6 sec" : "Does " + h + " damage every 6 sec"); break;

@@ -1,4 +1,4 @@
-EQL Spellbook 1.0 source code
+EQL Spellbook 1.0.1 source code
 
 Written in C# with Windows Forms, for the .NET Framework 4 that comes with Windows.
 Designed and tested by eightbawl. The code was written with Claude, an AI.
@@ -24,6 +24,7 @@ Where things are:
 - Speech.cs     the natural voice
 - Words.cs      your own words, and how names sound
 - voice         the word list and voices the natural voice uses
+- Twins.cs      tells a spell like Burnout IV from Burnout at rank 4
 - Loot.cs       counts motes and fragments
 - Motes.cs      Mote History
 - Macros.cs     new macros, and copying one to other loadouts
