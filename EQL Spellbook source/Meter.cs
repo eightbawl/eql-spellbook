@@ -67,7 +67,7 @@ public class Meter {
   /// Finds who a line starts with: you, one of your pets, or a single name. rest: what follows it.
   string Head(string t, out string rest, out int kind) { kind = 3; rest = ""; int sp = t.IndexOf(' '); if (sp < 1) return null; if (Charm.Count > 0) { var lo = Low(t); foreach (var c in Charm.Keys) if (lo.StartsWith(c + " ", StringComparison.Ordinal)) { kind = 2; rest = t.Substring(c.Length + 1); return Charm[c]; } }
     string n = t.Substring(0, sp); if (n == "You") { kind = 0; rest = t.Substring(4); return n; } if (n.EndsWith("`s", StringComparison.Ordinal)) { int s2 = t.IndexOf(' ', sp + 1); if (s2 > 0) { n = t.Substring(0, s2); sp = s2; } } rest = t.Substring(sp + 1); if (Pets.Contains(n)) { kind = 1; return n; } if (!char.IsUpper(n[0]) || n == "A" || n == "An" || n == "The" || n == "YOU") return null; return n; }
-  static readonly Dictionary<string,string> Verbs = new Dictionary<string,string>{{"slashes","Slash"},{"crushes","Crush"},{"punches","Punch"},{"bashes","Bash"},{"smashes","Smash"},{"frenzies","Frenzy"},{"frenzy","Frenzy"},{"thrashes","Thrash"}};
+  static readonly Dictionary<string,string> Verbs = new Dictionary<string,string>{{"slashes","Slash"},{"crushes","Crush"},{"punches","Punch"},{"bashes","Bash"},{"smashes","Smash"},{"frenzies","Frenzy"},{"frenzy","Frenzy"},{"thrashes","Thrash"},{"shoot","Ranged"},{"shoots","Ranged"}};
   static string Verb(string v) { string r; if (Verbs.TryGetValue(v, out r)) return r; if (v.EndsWith("s") && !v.EndsWith("ss")) v = v.Substring(0, v.Length - 1); return Cap(v); }
   static bool Num(string s, out long n) { return long.TryParse(s, NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out n); }
   // ---- who is in the group? ----

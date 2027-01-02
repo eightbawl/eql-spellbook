@@ -4,9 +4,9 @@
 
 Builds spell sets, macros and hotbar buttons for EverQuest Legends, using the spells in your own spellbook. It also has a damage meter that sits on top of your game.
 
-## [Download the newest version](https://github.com/eightbawl/eql-spellbook/releases/latest)
+## [Click here to download EQL Spellbook](https://github.com/eightbawl/eql-spellbook/releases/latest/download/EQL.Spellbook.exe)
 
-On that page, click the file that ends in **.exe**. There's nothing to install. Put it on your Desktop and open it.
+There's nothing to install. Put it on your Desktop and open it. To see what's new, look at the [release notes](https://github.com/eightbawl/eql-spellbook/releases/latest).
 
 **New here?** [Read the first-time setup guide](EQL%20Spellbook%20first-time%20setup.pdf)
 
@@ -32,6 +32,8 @@ On that page, click the file that ends in **.exe**. There's nothing to install. 
 A small window that stays on top of your game. It shows you and your pets, and your group if you want. Nobody else is ever listed. Click a row to see what did the damage.
 
 ![Damage meter during a group fight](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/meter.png?v=86)
+
+It can also show your XP, motes and fragments per hour, with your best zones for the level you're at. Shrink it to a mini that only shows your damage per second.
 
 You can look back at past fights and copy one for Discord.
 
@@ -77,9 +79,25 @@ Move, trade or delete any button on a loadout: items, abilities, spells and macr
 
 ## Getting started
 
-1. In the game, type `/outputfile spellbook` in your chat window. This saves a list of your spells.
-2. Type `/log on` once. The damage meter and SYNC need it, and it shows the program your spell ranks.
-3. Open EQL Spellbook and follow the steps.
+The [first-time setup guide](EQL%20Spellbook%20first-time%20setup.pdf) has every step with pictures. The short version:
+
+1. In the game, type these in your chat window:
+
+```
+/log on
+```
+
+```
+/outputfile spellbook
+```
+
+```
+/outputfile inventory
+```
+
+2. Close the game completely.
+3. [Click here to download EQL Spellbook](https://github.com/eightbawl/eql-spellbook/releases/latest/download/EQL.Spellbook.exe), then open it and go through setup. It puts your buttons on Hotbar 1, page 10, on every loadout.
+4. Log in and click **SYNC** on every loadout.
 
 Windows may say it doesn't recognize the program, because it isn't signed. Click **More info**, then **Run anyway**.
 

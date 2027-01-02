@@ -1,4 +1,4 @@
-EQL Spellbook 1.0.1 source code
+EQL Spellbook 1.0.2 source code
 
 Written in C# with Windows Forms, for the .NET Framework 4 that comes with Windows.
 Designed and tested by eightbawl. The code was written with Claude, an AI.
@@ -19,6 +19,12 @@ Where things are:
 - Buttons.cs    macros and hotbar buttons
 - Meter.cs      the Damage Meter (what it counts)
 - MeterWin.cs   the Damage Meter (its window)
+- Mini.cs       the mini meter
+- Xp.cs         the XP page on the meter
+- Plays.cs      works out XP and best zones from your log
+- Crawls.cs     what a dungeon crawl pays
+- Fights.cs     keeps your past fights
+- Ten.cs        puts the buttons on Hotbar 1, page 10
 - Trig.cs       triggers (works out from the log what landed, was resisted or faded)
 - TrigRun.cs    triggers (the speaker menu, the voice and the settings page)
 - Speech.cs     the natural voice

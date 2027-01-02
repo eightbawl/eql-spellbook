@@ -20,7 +20,7 @@ partial class Main {
   string Rec(int lo, string key) { return "saved." + Who + "." + lo + "." + key; }
   string Theirs(int lo, string key) { return "theirs." + Who + "." + lo + "." + key; }
   /// Rules for one loadout. Old names don't apply where the player chose to keep their own set.
-  Rules Eff(int lo) { var r = Eff(); r.Me = Who.Split('_')[0]; r.Lo = lo; r.Al = Alias.Any(Who); r.OldNames.RemoveAll(o => { int i = o.IndexOf(' '); if (i < 0) return true; string t = st[Theirs(lo, o.Substring(0, i))]; return t != "" && t.Equals(o.Substring(i + 1), StringComparison.OrdinalIgnoreCase); }); return r; }
+  Rules Eff(int lo) { var r = Eff(); r.Me = Who.Split('_')[0]; r.Lo = lo; r.Al = Alias.Any(Who); r.OldNames.RemoveAll(o => { int i = o.IndexOf(' '); if (i < 0) return true; string t = st[Theirs(lo, o.Substring(0, i))]; return t != "" && t.Equals(o.Substring(i + 1), StringComparison.OrdinalIgnoreCase); }); if (st["newbtn." + Who] == "1") r.OldNames.RemoveAll(o => { string k = o.Substring(0, o.IndexOf(' ')); return k != "SPELLBOOK" && Array.IndexOf(Rules.Keys, k) >= 0 && st[Rec(lo, k)] == ""; }); /* nothing saved here yet, so a set with the old name is the player's own */ return r; }
   /// Everything that would clash with what the player already has. Returns false if they cancel.
   /// What was picked for each set while Save All was checking, by loadout and set: 0 replace, 2 don't save. "*" is for all the rest.
   readonly Dictionary<string,int> chosen = new Dictionary<string,int>();
