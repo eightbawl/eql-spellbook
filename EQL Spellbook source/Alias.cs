@@ -3,7 +3,7 @@ namespace EqlSets {
 /// A character can play under other names. Each one gets its own log and inventory file from the game, but they share the loadouts, so SYNC still saves Mainname_LO3.txt while playing as an alias. That's how the two are linked.
 public static class Alias {
   static readonly object gate = new object(); static readonly Dictionary<string,List<string>> known = new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase); static readonly Dictionary<string,long> looked = new Dictionary<string,long>(StringComparer.OrdinalIgnoreCase);
-  /// The name on its own, from "Eight_rivervale".
+  /// The name on its own, from "Yourname_server".
   public static string Name(string tag) { return tag.Split('_')[0]; }
   public static string LogOf(string dir, string tag) { return Path.Combine(Path.Combine(dir, "Logs"), "eqlog_" + tag + ".txt"); }
   /// The character first, then each alias found so far, like "Othername_server".

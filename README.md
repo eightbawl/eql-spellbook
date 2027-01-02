@@ -65,15 +65,15 @@ Tell it which exaltations you own, or let SYNC find them, and you won't be given
 
 ## Bard song sets
 
-Ready-made solo and group songs for Symphonic Aura, or make your own.
+Pick the type of song you want in each gem, or pick the exact songs yourself. Make as many song sets as you want, and swap them in the game with a button.
 
-![Ready-made solo and group song sets](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/songs.png?v=86)
+![Songs by Gem page with two song sets filled in](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/songs.png?v=103)
 
-![Picking the kind of song for gems 9 to 14](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/song-types.png?v=86)
+![Picking the kind of song for gems 9 to 14](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/song-types.png?v=103)
 
 ## Change your hotbars
 
-Move, trade or delete any button on a loadout: items, abilities, spells and macros. Right-click an ability to give it a name, or a macro to change its color.
+Move, trade or delete any button on a loadout: items, abilities, spells and macros. Right-click an ability to give it a name, or a macro to change its color. To change what a macro does, click it, then click **Edit Macro**.
 
 ![Hotbar editor showing item and spell pictures](https://raw.githubusercontent.com/eightbawl/eql-spellbook/main/hotbars.png?v=86)
 
